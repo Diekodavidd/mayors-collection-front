@@ -8,7 +8,7 @@ import { useShop } from '../../context/ShopContext.jsx';
 import { useWall } from '../../context/WallContext.jsx';
 import { useTurn } from '../../hooks/useTurn.js';
 import { Rail } from '../../lib/rail.js';
-import { naira, pickSize, wallOf } from '../../lib/shop.js';
+import { naira, pickSize, showcase, wallOf } from '../../lib/shop.js';
 import HangingShirt from '../HangingShirt.jsx';
 import SizeButtons from '../SizeButtons.jsx';
 import TurnIcon from '../TurnIcon.jsx';
@@ -20,10 +20,7 @@ export default function Hero() {
   const navigate = useNavigate();
   const calm = useReducedMotion();
 
-  const onRail = useMemo(() => {
-    const inStock = products.filter((p) => !p.soldOut).slice(0, 12);
-    return inStock.length < 3 ? products.slice(0, 12) : inStock;
-  }, [products]);
+  const onRail = useMemo(() => showcase(products).slice(0, 12), [products]);
   // enough hangers to fill the widest screen, going round and round
   const hangers = useMemo(() => Array(Math.max(2, Math.ceil(14 / onRail.length))).fill(onRail).flat(), [onRail]);
   const ids = onRail.map((p) => p.id).join();

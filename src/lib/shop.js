@@ -44,3 +44,15 @@ export function prepare(p, settings) {
 
 /* the size asked for if it is in stock, otherwise the first one that is */
 export const pickSize = (p, want) => (p.sizes.includes(want) && p.left(want) ? want : p.sizes.find((s) => p.left(s)) ?? '');
+
+/* What the homepage shows off: the newest pieces, with four that can be turned round mixed in,
+   starting with the second one. Change this list to choose which four. */
+const TURNERS = ['pumpkin', '1985', 'vision', 'life-hustlers'];
+export function showcase(products) {
+  const inStock = products.filter((p) => !p.soldOut);
+  const all = inStock.length < 3 ? products : inStock;
+  const turners = [...TURNERS.map((id) => all.find((p) => p.id === id && p.rear)).filter(Boolean), ...all.filter((p) => p.rear && !TURNERS.includes(p.id))].slice(0, 4);
+  const rest = all.filter((p) => !turners.includes(p)), mixed = [];
+  while (turners.length || rest.length) mixed.push(mixed.length % 3 === 1 && turners.length ? turners.shift() : rest.shift() ?? turners.shift());
+  return mixed;
+}

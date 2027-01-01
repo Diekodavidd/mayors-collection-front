@@ -38,7 +38,7 @@ export default function BagDialog() {
         ))}
       </div>
       {sum.oneShort && (
-        <div className="nudge">Add one more {naira(DEAL_UNIT)} tee and the two cost {naira(settings.deal)}. <Link to="/#pair" onClick={close}>Pick one</Link></div>
+        <div className="nudge">Add one more {naira(DEAL_UNIT)} piece and the two cost {naira(settings.deal)}. <Link to="/#pair" onClick={close}>Pick one</Link></div>
       )}
       {lines.length > 0 && (
         <div className="df">

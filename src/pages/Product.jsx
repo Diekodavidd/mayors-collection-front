@@ -85,7 +85,7 @@ function Details({ product: p }) {
           <Link className="text back" to="/shop">Back to the shop</Link>
           <h1>{p.name}</h1>
           <div className="price">{naira(p.price)}</div>
-          <p className="deal">{p.pair && `Two for ${naira(settings.deal)}, mixed with any other ${naira(p.price)} tee`}</p>
+          <p className="deal">{p.pair && `Two for ${naira(settings.deal)}, mixed with any other ${naira(p.price)} piece`}</p>
           <p className="desc">{p.text}</p>
           <div className="lab">Size</div>
           <SizeButtons

@@ -5,7 +5,7 @@ import { useShop } from '../../context/ShopContext.jsx';
 import { DEAL_UNIT, naira, pickSize, wallOf } from '../../lib/shop.js';
 import SizeButtons from '../SizeButtons.jsx';
 
-/* choose two tees and add them together at the two-tee price */
+/* choose two pieces and add them together at the two-tee price */
 export default function PairBuilder() {
   const { products, settings } = useShop();
   const { add } = useBag();
@@ -26,7 +26,7 @@ export default function PairBuilder() {
     <section className="pair" id="pair">
       <div>
         <h2>Any two for {naira(settings.deal)}</h2>
-        <p>Some of our 350gsm tees are {naira(DEAL_UNIT)} each. Take two together and the pair drops to {naira(settings.deal)}. Two of the same is fine.</p>
+        <p>Everything here is {naira(DEAL_UNIT)}. Take any two together and the pair drops to {naira(settings.deal)}. Two of the same is fine.</p>
         <button
           type="button"
           className="btn"
@@ -56,7 +56,7 @@ export default function PairBuilder() {
             </div>
           ))}
         </div>
-        <div className="picks" role="group" aria-label="Choose your two tees">
+        <div className="picks" role="group" aria-label="Choose your two pieces">
           {inDeal.map((p) => (
             <button
               key={p.id}

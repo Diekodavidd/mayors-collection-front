@@ -48,11 +48,19 @@
   min-height: 44px;
 }
 
+/* two rows that slide sideways, with the edge of the next one showing */
 .picks {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  grid-auto-columns: calc((100% - 48px) / 4.4);
   gap: 12px;
-  margin-top: 12px;
+  margin: 7px -5px 0;
+  padding: 5px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8b867f transparent;
 }
 
 .picks button {
