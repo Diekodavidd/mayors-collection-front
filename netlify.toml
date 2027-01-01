@@ -9,7 +9,7 @@
 # The shop and the API then share one address, which keeps the owner's login safe.
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-SERVER.onrender.com/api/:splat"
+  to = "https://mayors-collection-back.onrender.com"
   status = 200
   force = true
 
