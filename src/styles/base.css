@@ -1,0 +1,152 @@
+/* Mayors Collection
+   Ink and white come from the logo. Colour only ever comes from the walls the tees hang on.
+   Everything is set in Onest. The condensed Roboto Serif is kept for the one big line on the rail. */
+:root {
+  --ink: #141312;
+  --paper: #fff;
+  --mute: #66625d;
+  --line: #dcd8d2;
+  --block: 'Roboto Serif',Georgia,serif;
+  --sans: Onest,system-ui,sans-serif;
+  --gut: clamp(18px,3.6vw,56px);
+  --sec: clamp(64px,8.4vw,128px);
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: 72px;
+}
+
+body {
+  color-scheme: light;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+.price {
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(30px,3.4vw,46px);
+}
+
+p {
+  margin: 0;
+  max-width: 62ch;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none!important;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--ink);
+}
+
+.btn:hover {
+  background: #3a3734;
+  border-color: #3a3734;
+}
+
+.btn.line {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+.btn[disabled] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.sizes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sizes button {
+  min-width: 58px;
+  min-height: 46px;
+  transition: background-color .2s,color .2s;
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  font-weight: 500;
+}
+
+.sizes button[aria-pressed=true] {
+  background: var(--on,var(--ink));
+  color: var(--wall,#fff);
+}
+
+.text {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none!important;
+    transition: none!important;
+  }
+}

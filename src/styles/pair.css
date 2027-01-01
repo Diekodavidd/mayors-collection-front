@@ -1,0 +1,87 @@
+/* pair */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0,5fr) minmax(0,7fr);
+  gap: clamp(28px,5vw,80px);
+  padding: var(--sec) var(--gut);
+  align-items: center;
+}
+
+.pair p {
+  margin: 16px 0 28px;
+  font-size: 17px;
+  max-width: 42ch;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.slot {
+  background: var(--wall,#e9e6e1);
+  color: var(--on,var(--ink));
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color .4s;
+}
+
+.slot img {
+  width: 100%;
+  aspect-ratio: 760/790;
+  filter: drop-shadow(0 14px 12px rgba(0,0,0,.22));
+}
+
+.slot h3 {
+  font-size: 16px;
+  letter-spacing: -.015em;
+  margin: 12px 0 10px;
+  min-height: 1.02em;
+}
+
+.slot .sizes button {
+  min-width: 0;
+  flex: 1;
+  padding: 0 4px;
+  min-height: 44px;
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.picks button {
+  background: var(--wall);
+  padding: 8px;
+  outline-offset: 3px;
+}
+
+.picks img {
+  width: 100%;
+  aspect-ratio: 760/790;
+}
+
+.picks button {
+  opacity: .55;
+  transition: opacity .25s;
+}
+
+.picks button:hover,
+.picks [aria-pressed=true] {
+  opacity: 1;
+}
+
+.picks [aria-pressed=true] {
+  box-shadow: 0 0 0 3px #fff,0 0 0 4px var(--ink);
+}
+
+@media(max-width:860px) {
+  .pair {
+    grid-template-columns: minmax(0,1fr);
+  }
+}

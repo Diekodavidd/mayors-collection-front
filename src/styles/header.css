@@ -1,0 +1,227 @@
+/* header: over the rail it is painted the same colour as the wall, elsewhere it is white */
+.note {
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  font-size: 13.5px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+}
+
+.note a {
+  text-decoration: none;
+  text-underline-offset: 4px;
+  padding: 8px 16px;
+}
+
+header {
+  --wall: #fff;
+  --on: var(--ink);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--wall);
+  color: var(--on);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 0 var(--gut);
+  height: 88px;
+  transition: --wall .55s,color .35s;
+}
+
+header:not(.painted) {
+  box-shadow: 0 1px 0 var(--line);
+}
+
+header nav {
+  display: flex;
+  gap: clamp(18px,2.2vw,34px);
+}
+
+header nav a {
+  font-weight: 450;
+  font-size: 15.5px;
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  background: linear-gradient(currentColor,currentColor) 0 calc(50% + 13px)/0 1px no-repeat;
+  transition: background-size .25s;
+}
+
+header nav a:hover,
+header nav a:focus-visible {
+  background-size: 100% 1px;
+}
+
+.logo svg {
+  height: 64px;
+  width: auto;
+}
+
+.acts {
+  justify-self: end;
+  display: flex;
+  gap: clamp(10px,1.6vw,24px);
+}
+
+.ic {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  font-weight: 500;
+}
+
+.ic svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.ic b {
+  background: var(--on);
+  color: var(--wall);
+  min-width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  padding: 0 6px;
+}
+
+.menu {
+  display: none;
+  justify-self: start;
+}
+
+@media(max-width:1060px) {
+  .ic span {
+    display: none;
+  }
+}
+
+@media(max-width:860px) {
+  header {
+    height: 76px;
+    gap: 4px;
+    grid-template-columns: auto 1fr auto;
+    padding: 0 10px 0 6px;
+  }
+  header nav {
+    display: none;
+  }
+  .menu {
+    display: flex;
+  }
+  .logo svg {
+    height: 52px;
+  }
+  .acts {
+    gap: 0;
+  }
+}
+
+#menud {
+  margin: 0 auto 0 0;
+}
+
+#menud[open] {
+  animation-name: inl;
+}
+
+@keyframes inl {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+#menud nav {
+  display: grid;
+  padding: 20px 22px;
+  flex: 1;
+  align-content: start;
+}
+
+#menud nav a {
+  font-weight: 500;
+  font-size: 34px;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  text-decoration: none;
+  padding: 10px 0;
+}
+
+#menud p {
+  padding: 22px;
+  line-height: 2.4;
+}
+
+#searchd {
+  width: 100%;
+  height: auto;
+  max-height: 88dvh;
+  margin: 0;
+}
+
+#searchd[open] {
+  animation-name: ind;
+}
+
+@keyframes ind {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.sbar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 20px var(--gut);
+}
+
+.sbar input {
+  flex: 1;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  font-weight: 500;
+  font-size: clamp(22px,3vw,36px);
+  letter-spacing: -.02em;
+  padding: 6px 0;
+  background: none;
+  border-radius: 0;
+  outline: 0;
+}
+
+.found {
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(290px,100%),1fr));
+  gap: 12px;
+  padding: 8px var(--gut) 28px;
+}
+
+.found a {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.found a>span {
+  background: var(--wall);
+  padding: 6px;
+}
+
+.found h3 {
+  font-size: 18px;
+}

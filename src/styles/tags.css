@@ -1,0 +1,145 @@
+/* four swing tags, strung from the edge of the hero */
+.tags {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gut) 24px;
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(14px,2vw,32px);
+  overflow: clip;
+}
+
+.tags li {
+  position: relative;
+  padding-top: 62px;
+  transform-origin: 50% 0;
+  display: grid;
+}
+
+.cord {
+  position: absolute;
+  left: calc(50% - 20px);
+  top: 0;
+  width: 40px;
+  height: 96px;
+  z-index: 1;
+}
+
+.tag {
+  --tag: #141312;
+  background: var(--tag);
+  color: #fff;
+  padding: 66px clamp(16px,1.8vw,28px) 28px;
+  display: flex;
+  flex-direction: column;
+  clip-path: polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%,0 34px);
+  -webkit-mask: radial-gradient(circle at 50% 27px,#0000 7px,#000 7.5px);
+  mask: radial-gradient(circle at 50% 27px,#0000 7px,#000 7.5px);
+  position: relative;
+}
+
+.tag::before {
+  content: '';
+  position: absolute;
+  left: calc(50% - 13px);
+  top: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 4px solid #bd9346;
+  box-sizing: border-box;
+}
+
+.tag span {
+  color: #c9c4bd;
+}
+
+.tag svg {
+  color: #e0bd78;
+  width: min(190px,100%);
+  margin-bottom: 26px;
+}
+
+.tag b {
+  font-weight: 500;
+  font-size: clamp(20px,1.8vw,26px);
+  letter-spacing: -.03em;
+  line-height: 1.150;
+  margin-bottom: 6px;
+}
+
+.tags .sway,
+.tags li:hover {
+  animation: sway 1.9s ease-out both;
+}
+
+.tags li:nth-child(2) {
+  animation-delay: .12s!important;
+}
+
+.tags li:nth-child(3) {
+  animation-delay: .24s!important;
+}
+
+.tags li:nth-child(4) {
+  animation-delay: .36s!important;
+}
+
+.tags li:hover {
+  animation-delay: 0s!important;
+}
+
+@keyframes sway {
+  0% {
+    transform: rotate(0);
+  }
+  18% {
+    transform: rotate(2.6deg);
+  }
+  42% {
+    transform: rotate(-1.7deg);
+  }
+  64% {
+    transform: rotate(.9deg);
+  }
+  82% {
+    transform: rotate(-.4deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .tags li {
+    animation: none!important;
+  }
+}
+
+@media(max-width:860px) {
+  .tags {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+  .tags li {
+    padding-top: 46px;
+  }
+  .cord {
+    top: -16px;
+  }
+  .tag {
+    padding: 58px 14px 20px;
+    clip-path: polygon(24px 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%,0 24px);
+  }
+  .tag svg {
+    width: min(150px,100%);
+    margin-bottom: 16px;
+  }
+  .tag b {
+    font-size: 18px;
+  }
+  .tag span {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}

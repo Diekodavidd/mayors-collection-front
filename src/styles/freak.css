@@ -1,0 +1,62 @@
+/* floor */
+.floor {
+  background: #4b1c27;
+  grid-template-rows: 1fr auto;
+  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);
+}
+
+.floor figure {
+  margin: 0;
+}
+
+.floor img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.floor .tall {
+  grid-row: span 2;
+  position: relative;
+}
+
+.floor .tall img {
+  position: absolute;
+  inset: 0;
+}
+
+.floor .two {
+  aspect-ratio: 1;
+}
+
+.floor .copy {
+  grid-column: 2/4;
+  padding: clamp(28px,4vw,64px);
+}
+
+.floor .copy p {
+  margin: 14px 0 26px;
+  font-size: 17px;
+  max-width: 42ch;
+}
+
+.floor img {
+  filter: saturate(.75) contrast(1.03);
+}
+
+@media(max-width:760px) {
+  .floor {
+    grid-template-columns: 1fr 1fr;
+  }
+  .floor .tall {
+    grid-column: 1/3;
+    grid-row: auto;
+    aspect-ratio: 4/5;
+  }
+  .floor .copy {
+    grid-column: 1/3;
+  }
+}

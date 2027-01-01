@@ -1,0 +1,126 @@
+/* product page */
+.pdp {
+  display: grid;
+  grid-template-columns: minmax(0,7fr) minmax(0,5fr);
+}
+
+.pwall {
+  background: var(--wall);
+  display: block;
+  padding: 0 24px 40px;
+  min-height: min(780px,calc(100svh - 124px));
+  position: relative;
+  overflow: hidden;
+}
+
+.pwall .bar {
+  top: 36px;
+}
+
+.pwall {
+  --w: min(600px,calc(100vw - 48px),64svh);
+}
+
+.pwall .hang {
+  position: relative;
+  top: 0;
+  left: 0;
+  margin: calc(36px - var(--w)*.0237) auto 0;
+  animation: settle 1.5s cubic-bezier(.3,.6,.3,1);
+}
+
+@keyframes settle {
+  0% {
+    transform: rotate(5deg);
+  }
+  30% {
+    transform: rotate(-3deg);
+  }
+  58% {
+    transform: rotate(1.6deg);
+  }
+  80% {
+    transform: rotate(-.6deg);
+  }
+}
+
+.pinfo {
+  padding: clamp(28px,4vw,64px) var(--gut);
+}
+
+.pinfo h1 {
+  font-size: clamp(32px,3.6vw,50px);
+}
+
+.pinfo>.price {
+  font-size: 28px;
+  margin: 12px 0 4px;
+}
+
+.pinfo .deal {
+  font-weight: 500;
+}
+
+.pinfo .desc {
+  margin: 18px 0 26px;
+}
+
+.lab {
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.buy {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0 8px;
+}
+
+.buy .btn {
+  flex: 1;
+}
+
+.qty {
+  display: flex;
+  border: 1px solid var(--ink);
+}
+
+.qty button {
+  width: 46px;
+  min-height: 48px;
+  font-size: 22px;
+}
+
+.qty output {
+  width: 32px;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+}
+
+.err {
+  color: #a3211c;
+  font-weight: 500;
+  min-height: 1.6em;
+}
+
+.pinfo details {
+  margin: 0;
+}
+
+.pinfo .acc {
+  margin-top: 24px;
+}
+
+.back {
+  padding: 0 0 10px;
+}
+
+@media(max-width:860px) {
+  .pdp {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .pwall {
+    min-height: 0;
+  }
+}

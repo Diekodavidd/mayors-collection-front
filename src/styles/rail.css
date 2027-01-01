@@ -1,0 +1,221 @@
+/* the rail */
+@property --wall {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fff;
+}
+
+.hero {
+  position: relative;
+  background: var(--wall);
+  color: var(--on);
+  height: clamp(580px,calc(100svh - 124px),860px);
+  overflow: hidden;
+  transition: --wall .55s,color .35s;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(55% 52% at 62% 54%,rgba(255,255,255,.15),transparent 70%),linear-gradient(transparent 72%,rgba(0,0,0,.14));
+}
+
+@media(min-width:861px) {
+  .stage {
+    -webkit-mask: linear-gradient(90deg,transparent 23%,rgba(0,0,0,.5) 35%,#000 47%);
+    mask: linear-gradient(90deg,transparent 23%,rgba(0,0,0,.5) 35%,#000 47%);
+  }
+}
+
+.bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52px;
+  height: calc(var(--w,var(--tw))*.0204);
+  background: linear-gradient(#77736e,#2b2927 35%,#0e0d0d);
+  box-shadow: 0 14px 20px rgba(0,0,0,.16);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  perspective: 1500px;
+  perspective-origin: 60% 40%;
+  cursor: grab;
+}
+
+.stage.drag {
+  cursor: grabbing;
+}
+
+/* hanger drawing is 760 wide; the pole sits in the hook at y=18 and the tee starts at y=122 */
+.hero {
+  --w: var(--tw);
+}
+
+.hang {
+  position: absolute;
+  left: 0;
+  top: calc(52px - var(--w)*.0237);
+  width: var(--w);
+  margin-left: calc(var(--w)/-2);
+  padding-top: calc(var(--w)*.1605);
+  transform-origin: 50% calc(var(--w)*.0237 + 6px);
+  will-change: transform;
+}
+
+.hang img {
+  width: 100%;
+  height: auto;
+  position: relative;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+.hang svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.hinfo {
+  position: absolute;
+  z-index: 5;
+  left: var(--gut);
+  bottom: clamp(28px,6vh,64px);
+  width: min(400px,36vw);
+}
+
+.hero h1 {
+  position: absolute;
+  z-index: 5;
+  left: var(--gut);
+  top: clamp(92px,14vh,128px);
+  font-family: var(--block);
+  font-stretch: 50%;
+  font-weight: 640;
+  letter-spacing: 0;
+  line-height: 1.02;
+  font-size: clamp(44px,5.2vw,78px);
+  width: min(5.4em,40vw);
+}
+
+.hinfo h2 {
+  font-size: clamp(22px,2vw,29px);
+}
+
+.hinfo .pl {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 6px 0 18px;
+  font-size: 17px;
+}
+
+.hinfo .price {
+  font-size: inherit;
+  letter-spacing: -.01em;
+}
+
+.hinfo .deal {
+  opacity: .8;
+  font-size: 15px;
+}
+
+.hact {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.hero .btn {
+  background: var(--on);
+  color: var(--wall);
+  border-color: var(--on);
+}
+
+.hero .btn.line {
+  background: transparent;
+  color: var(--on);
+}
+
+.arrows {
+  position: absolute;
+  z-index: 5;
+  right: var(--gut);
+  bottom: clamp(28px,6vh,64px);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.arrows button {
+  background: var(--wall);
+}
+
+.arrows button:hover {
+  background: var(--on);
+  color: var(--wall);
+}
+
+.arrows button {
+  width: 52px;
+  height: 52px;
+  border: 1px solid currentColor;
+  display: grid;
+  place-items: center;
+}
+
+.arrows svg {
+  width: 22px;
+}
+
+@media(max-width:860px) {
+  .hero {
+    height: auto;
+    padding-bottom: 28px;
+  }
+  .stage {
+    position: relative;
+    inset: auto;
+    height: calc(var(--tw)*1.27 + 46px);
+  }
+  .hero h1 {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 12px var(--gut) 14px;
+    font-size: clamp(34px,10vw,56px);
+  }
+  .hinfo {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0 var(--gut);
+  }
+  .hinfo [aria-live] {
+    padding-right: 116px;
+  }
+  .arrows {
+    bottom: auto;
+    top: calc(var(--tw)*1.27 + 46px + 12px + clamp(34px,10vw,56px)*1.02 + 18px);
+  }
+  .arrows button {
+    width: 48px;
+    height: 48px;
+  }
+  .hact .btn {
+    flex: 1;
+    padding: 0 12px;
+  }
+}

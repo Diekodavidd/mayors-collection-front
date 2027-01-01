@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+.DS_Store
+public/ai/ort.js
+public/ai/runtime.js
+public/ai/runtime.wasm

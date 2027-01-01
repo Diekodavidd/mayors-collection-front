@@ -1,0 +1,111 @@
+/* Small pieces the React version needs on top of the original styles. */
+.icon {
+  height: auto;
+}
+
+.empty h3 {
+  font-size: 26px;
+}
+
+.qty button:disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+
+/* before the products arrive, and when a page isn't there */
+.waiting {
+  min-height: 62svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 14px;
+  padding: var(--sec) var(--gut);
+}
+
+.waiting h1 {
+  font-size: clamp(32px, 4.4vw, 60px);
+}
+
+.waiting p {
+  color: var(--mute);
+  margin-bottom: 12px;
+}
+
+/* the big line on the rail moves a little slower than the page */
+.htitle {
+  position: absolute;
+  z-index: 5;
+  left: var(--gut);
+  top: clamp(92px, 14vh, 128px);
+}
+
+.hero .htitle h1 {
+  position: static;
+}
+
+@media (max-width: 860px) {
+  .htitle {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none !important;
+  }
+}
+
+/* photos that drift inside their frame */
+.floor figure {
+  position: relative;
+  overflow: hidden;
+}
+
+.drift {
+  position: absolute;
+  inset: -10% 0;
+}
+
+.floor .tall .drift img {
+  position: static;
+}
+
+/* zoom is on its own layer, so it never fights the turn */
+.zoomer {
+  transition: scale .35s;
+  cursor: zoom-in;
+}
+
+.near .zoomer {
+  cursor: zoom-out;
+}
+
+.zoomer .hang,
+.near .zoomer .hang {
+  cursor: inherit;
+}
+
+.road .door {
+  overflow: visible;
+}
+
+/* the dashboard */
+.sheet {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.osheet .two-off {
+  margin: 14px 0 0;
+}
+
+.sets + .sets {
+  margin-top: 48px;
+}
+
+.drow .text {
+  text-underline-offset: 4px;
+}
+
+.ok:empty {
+  display: none;
+}
